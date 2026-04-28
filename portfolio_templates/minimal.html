@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{THEME}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{NAME}} — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ─── Variables ─── */
+    :root {
+      --accent: #c8f04a;
+      --bg:     #ffffff;
+      --text:   #111111;
+      --muted:  #888888;
+      --card:   #f6f6f4;
+      --border: #e8e8e4;
+    }
+    [data-theme="dark"] {
+      --bg:     #0e0e10;
+      --text:   #e8e8ef;
+      --muted:  #7a7a8c;
+      --card:   #17171a;
+      --border: #2e2e34;
+    }
+
+    /* ─── Reset ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg); color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ─── Navigation ─── */
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem 5%;
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; background: var(--bg);
+      z-index: 10;
+    }
+    .nav-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.1rem; letter-spacing: -.02em;
+    }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: .9rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ─── Sections ─── */
+    section { padding: 5rem 5%; max-width: 860px; margin: 0 auto; }
+
+    /* ─── Hero ─── */
+    .hero { padding-top: 7rem; }
+    .hero-label {
+      display: inline-block; background: var(--accent); color: #000;
+      padding: .2rem .75rem; border-radius: 4px;
+      font-size: .75rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800; line-height: 1.05;
+      letter-spacing: -.04em; margin-bottom: 1.5rem;
+    }
+    .hero p {
+      font-size: 1.1rem; color: var(--muted);
+      max-width: 560px; font-weight: 300; line-height: 1.8;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      text-decoration: none; border-radius: 8px;
+      padding: .75rem 1.5rem; font-weight: 500; font-size: .9rem;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-filled { background: var(--accent); color: #000; }
+    .btn-outline {
+      border: 1.5px solid var(--border); color: var(--text);
+    }
+
+    /* ─── Divider ─── */
+    .divider { width: 48px; height: 3px; background: var(--accent); border-radius: 2px; margin-bottom: 2.5rem; }
+
+    /* ─── Section Title ─── */
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem; font-weight: 800;
+      letter-spacing: -.03em; margin-bottom: .5rem;
+    }
+    .section-sub { color: var(--muted); font-size: .95rem; margin-bottom: 2.5rem; }
+
+    /* ─── Skills ─── */
+    .skill-badges { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .skill-badge {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 6px; padding: .4rem .9rem;
+      font-size: .85rem; font-weight: 500;
+    }
+
+    /* ─── Projects ─── */
+    .project-grid { display: grid; gap: 1.2rem; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      transition: border-color .2s, transform .2s;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .project-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem; font-weight: 700; margin-bottom: .5rem;
+    }
+    .project-card p { color: var(--muted); font-size: .9rem; line-height: 1.6; margin-bottom: 1rem; }
+    .project-link {
+      display: inline-flex; align-items: center;
+      text-decoration: none; color: var(--accent);
+      font-size: .85rem; font-weight: 600;
+      transition: gap .2s;
+    }
+    .project-link:hover { text-decoration: underline; }
+
+    /* ─── Contact ─── */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .contact-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1rem 1.25rem;
+      text-decoration: none; color: var(--text);
+      display: flex; align-items: center; gap: .75rem;
+      font-size: .9rem; transition: border-color .2s;
+    }
+    .contact-item:hover { border-color: var(--accent); }
+    .contact-icon { font-size: 1.2rem; }
+
+    /* ─── Footer ─── */
+    footer {
+      text-align: center; padding: 2rem 5%;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: .82rem;
+    }
+    footer strong { color: var(--accent); }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 600px) {
+      nav { padding: 1rem 4%; }
+      .nav-links { gap: 1.2rem; }
+      section { padding: 3.5rem 4%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-name">{{NAME}}</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- Hero / About -->
+<section id="about" class="hero">
+  <div class="hero-label">Portfolio</div>
+  <h1>{{NAME}}</h1>
+  <p>{{BIO}}</p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-filled">View Projects →</a>
+    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="divider"></div>
+  <h2 class="section-title">Skills</h2>
+  <p class="section-sub">Technologies and tools I work with.</p>
+  <div class="skill-badges">
+    {{SKILLS_HTML}}
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="divider"></div>
+  <h2 class="section-title">Projects</h2>
+  <p class="section-sub">A selection of my recent work.</p>
+  <div class="project-grid">
+    {{PROJECTS_HTML}}
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="divider"></div>
+  <h2 class="section-title">Get in Touch</h2>
+  <p class="section-sub">I'd love to hear from you.</p>
+  <div class="contact-grid">{{CONTACT_HTML}}</div>
+</section>
+
+<footer>
+  Built with <strong>Portfolio Builder</strong> · {{YEAR}}
+</footer>
+
+</body>
+</html>

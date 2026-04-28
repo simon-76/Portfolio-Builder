@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{THEME}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{NAME}}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #7c6cfa;
+      --accent2: #fa6c8a;
+      --bg: #0d0d14;
+      --sidebar: #13131e;
+      --surface: #1a1a28;
+      --text: #e0dff8;
+      --muted: #8888aa;
+      --border: #252535;
+    }
+    [data-theme="light"] {
+      --bg: #f0eff8;
+      --sidebar: #ffffff;
+      --surface: #ffffff;
+      --text: #1a1a2e;
+      --muted: #6060808;
+      --border: #e0dff0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg); color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ─── Layout: Sidebar + Main ─── */
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    /* ─── Sidebar ─── */
+    .sidebar {
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 2.5rem 1.75rem;
+      display: flex; flex-direction: column; gap: 2rem;
+      position: sticky; top: 0; height: 100vh;
+      overflow-y: auto;
+    }
+
+    .profile-initial {
+      width: 64px; height: 64px; border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 1.6rem; font-weight: 700; color: #fff;
+      flex-shrink: 0;
+    }
+
+    .profile-name {
+      font-size: 1.2rem; font-weight: 700;
+      line-height: 1.2; margin-top: .5rem;
+    }
+    .profile-tag {
+      display: inline-block; margin-top: .5rem;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: .2rem .7rem; border-radius: 30px;
+      font-family: 'Space Mono', monospace;
+      font-size: .65rem; color: var(--accent);
+      letter-spacing: .05em;
+    }
+
+    .sidebar-nav { display: flex; flex-direction: column; gap: .3rem; margin-top: .5rem; }
+    .sidebar-link {
+      display: flex; align-items: center; gap: .75rem;
+      text-decoration: none; color: var(--muted);
+      font-size: .875rem; font-weight: 500;
+      padding: .6rem .75rem; border-radius: 8px;
+      transition: background .2s, color .2s;
+    }
+    .sidebar-link:hover { background: var(--surface); color: var(--text); }
+    .sidebar-link .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--border); flex-shrink: 0;
+      transition: background .2s;
+    }
+    .sidebar-link:hover .dot { background: var(--accent); }
+
+    .sidebar-contact { margin-top: auto; display: flex; flex-direction: column; gap: .5rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: .6rem;
+      text-decoration: none; color: var(--muted);
+      font-size: .8rem; padding: .4rem 0;
+      transition: color .2s;
+    }
+    .contact-link:hover { color: var(--accent); }
+    .contact-link .c-icon { font-size: .9rem; width: 16px; text-align: center; }
+
+    /* ─── Main Content ─── */
+    .main { padding: 3rem; overflow-y: auto; }
+
+    .section { margin-bottom: 4rem; }
+
+    .section-tag {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: .7rem; color: var(--accent);
+      letter-spacing: .1em; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .section-tag::before {
+      content: '//'; color: var(--accent2);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; line-height: 1.15;
+      letter-spacing: -.03em; margin-bottom: 1.25rem;
+    }
+    h1 .highlight {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .bio-text { color: var(--muted); font-size: 1rem; line-height: 1.8; max-width: 560px; font-weight: 300; }
+
+    h2 {
+      font-size: 1.5rem; font-weight: 700;
+      letter-spacing: -.02em; margin-bottom: 1.5rem;
+    }
+
+    /* ─── Skills ─── */
+    .skill-wrap { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .skill-badge {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 6px; padding: .4rem .9rem;
+      font-size: .8rem; font-family: 'Space Mono', monospace;
+      color: var(--text); transition: border-color .2s;
+    }
+    .skill-badge:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ─── Projects ─── */
+    .project-list { display: flex; flex-direction: column; gap: 1.25rem; }
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem 1.75rem;
+      display: flex; flex-direction: column; gap: .6rem;
+      transition: border-color .2s, transform .2s;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateX(4px); }
+    .project-card h3 { font-size: 1.05rem; font-weight: 600; }
+    .project-card p { color: var(--muted); font-size: .875rem; line-height: 1.7; }
+    .project-link {
+      align-self: flex-start; text-decoration: none;
+      color: var(--accent); font-size: .8rem;
+      font-family: 'Space Mono', monospace;
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s;
+    }
+    .project-link:hover { border-color: var(--accent); }
+
+    /* ─── Footer ─── */
+    footer {
+      margin-top: 4rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: .8rem;
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 768px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static; height: auto;
+        border-right: none; border-bottom: 1px solid var(--border);
+      }
+      .main { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div>
+      <div class="profile-initial">{{NAME}}</div>
+      <div class="profile-name">{{NAME}}</div>
+      <div class="profile-tag">available_for_hire</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#about"    class="sidebar-link"><span class="dot"></span>About</a>
+      <a href="#skills"   class="sidebar-link"><span class="dot"></span>Skills</a>
+      <a href="#projects" class="sidebar-link"><span class="dot"></span>Projects</a>
+      <a href="#contact"  class="sidebar-link"><span class="dot"></span>Contact</a>
+    </nav>
+
+    <div class="sidebar-contact">{{SIDEBAR_CONTACT_HTML}}</div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="section-tag">about_me</div>
+      <h1>Hello, I'm<br><span class="highlight">{{NAME}}.</span></h1>
+      <p class="bio-text">{{BIO}}</p>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+      <div class="section-tag">skills</div>
+      <h2>Technologies</h2>
+      <div class="skill-wrap">
+        {{SKILLS_HTML}}
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="section-tag">projects</div>
+      <h2>My Work</h2>
+      <div class="project-list">
+        {{PROJECTS_HTML}}
+      </div>
+    </section>
+
+    <footer id="contact">
+      {{NAME}} · Portfolio {{YEAR}} · Built with Portfolio Builder
+    </footer>
+
+  </main>
+</div>
+</body>
+</html>

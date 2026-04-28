@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{THEME}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{NAME}}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Libre+Franklin:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #ff4f1f;
+      --bg: #f8f5f0;
+      --text: #1a1a1a;
+      --muted: #777;
+      --card: #ffffff;
+      --border: #e2ddd8;
+      --hero-bg: #1a1a1a;
+      --hero-text: #f8f5f0;
+    }
+    [data-theme="dark"] {
+      --bg: #111010;
+      --text: #f0ede8;
+      --muted: #888;
+      --card: #1c1b1a;
+      --border: #2e2c2a;
+      --hero-bg: #ff4f1f;
+      --hero-text: #111010;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Libre Franklin', sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.7;
+    }
+
+    /* ─── Hero Block ─── */
+    .hero {
+      background: var(--hero-bg); color: var(--hero-text);
+      padding: 6rem 5% 5rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -50px; right: -50px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      border: 60px solid rgba(255,255,255,.05);
+    }
+    .hero-tag {
+      display: inline-block;
+      border: 1.5px solid rgba(255,255,255,.3);
+      padding: .3rem 1rem; border-radius: 30px;
+      font-size: .75rem; letter-spacing: .15em;
+      text-transform: uppercase; margin-bottom: 2rem;
+    }
+    [data-theme="dark"] .hero-tag { border-color: rgba(0,0,0,.3); color: var(--hero-text); }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900; line-height: .95;
+      letter-spacing: -.04em; margin-bottom: 2rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    [data-theme="dark"] .hero h1 em { color: var(--hero-text); opacity: .5; }
+    .hero-bio {
+      font-size: 1.05rem; font-weight: 300;
+      max-width: 520px; opacity: .8; line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+    .hero-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-link {
+      text-decoration: none; padding: .7rem 1.6rem;
+      border-radius: 6px; font-size: .9rem; font-weight: 600;
+      transition: transform .15s;
+    }
+    .hero-link:hover { transform: translateY(-2px); }
+    .hero-link.primary { background: var(--accent); color: #fff; }
+    [data-theme="dark"] .hero-link.primary { background: var(--hero-text); color: var(--hero-bg); }
+    .hero-link.secondary { background: rgba(255,255,255,.1); color: var(--hero-text); }
+
+    /* ─── Nav ─── */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%; border-bottom: 1px solid var(--border);
+      background: var(--bg); position: sticky; top: 0; z-index: 10;
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700; font-size: 1.05rem;
+    }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: .85rem; font-weight: 600;
+      letter-spacing: .03em; text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ─── Container ─── */
+    .container { max-width: 900px; margin: 0 auto; padding: 0 5%; }
+    section { padding: 5rem 0; }
+    .section-header { margin-bottom: 3rem; }
+    .section-number {
+      font-size: .7rem; font-weight: 600; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: .5rem;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem; font-weight: 900;
+      line-height: 1.1; letter-spacing: -.03em;
+    }
+
+    /* ─── Skills ─── */
+    .skill-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 1rem;
+    }
+    .skill-badge {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; padding: .75rem 1rem;
+      text-align: center; font-size: .85rem; font-weight: 600;
+      transition: border-color .2s, transform .2s;
+    }
+    .skill-badge:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+    /* ─── Projects ─── */
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 2rem;
+      position: relative; overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .project-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+      background: var(--accent);
+    }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,.1); }
+    .project-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700; margin-bottom: .75rem;
+    }
+    .project-card p { color: var(--muted); font-size: .9rem; line-height: 1.7; margin-bottom: 1.5rem; }
+    .project-link {
+      text-decoration: none; color: var(--accent);
+      font-size: .85rem; font-weight: 600;
+    }
+    .project-link:hover { text-decoration: underline; }
+
+    /* ─── Contact ─── */
+    .contact-list { display: flex; flex-direction: column; gap: .75rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; text-decoration: none; color: var(--text);
+      font-size: .9rem; transition: border-color .2s;
+    }
+    .contact-item:hover { border-color: var(--accent); }
+    .c-label { font-weight: 600; min-width: 80px; }
+    .c-value { color: var(--muted); }
+
+    /* ─── Footer ─── */
+    footer {
+      text-align: center; padding: 2.5rem 5%;
+      border-top: 1px solid var(--border);
+      font-size: .8rem; color: var(--muted);
+    }
+    footer .accent { color: var(--accent); font-weight: 700; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 3rem; }
+      .skill-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="container">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1>{{NAME}}<br><em>Portfolio.</em></h1>
+    <p class="hero-bio">{{BIO}}</p>
+    <div class="hero-links">
+      <a href="#projects" class="hero-link primary">See My Work</a>
+      <a href="#contact" class="hero-link secondary">Let's Talk</a>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-brand">{{NAME}}</div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#projects">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="section-header">
+      <div class="section-number">01 — Skills</div>
+      <h2>What I Work With</h2>
+    </div>
+    <div class="skill-grid">
+      {{SKILLS_HTML}}
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="section-header">
+      <div class="section-number">02 — Projects</div>
+      <h2>Selected Work</h2>
+    </div>
+    <div class="project-grid">
+      {{PROJECTS_HTML}}
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="section-header">
+      <div class="section-number">03 — Contact</div>
+      <h2>Let's Connect</h2>
+    </div>
+    <div class="contact-list">{{CONTACT_HTML}}</div>
+  </section>
+
+</div>
+
+<footer>
+  <span class="accent">{{NAME}}</span> · Built with Portfolio Builder · {{YEAR}}
+</footer>
+
+</body>
+</html>
